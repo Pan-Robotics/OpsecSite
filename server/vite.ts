@@ -5,6 +5,7 @@ import { createServer as createViteServer, createLogger } from "vite";
 import { type Server } from "http";
 import viteConfig from "../vite.config";
 import { nanoid } from "nanoid";
+import { renderIndex } from "./seo";
 
 const viteLogger = createLogger();
 
@@ -76,10 +77,14 @@ export function serveStatic(app: Express) {
     );
   }
 
-  app.use(express.static(distPath));
+  // index: false so "/" also goes through renderIndex (per-host head tags).
+  app.use(express.static(distPath, { index: false }));
 
-  // fall through to index.html if the file doesn't exist
-  app.use("*", (_req, res) => {
-    res.sendFile(path.resolve(distPath, "index.html"));
+  // Every other GET is the SPA: known routes get their own canonical/title,
+  // anything else a real 404 (noindex) that still renders the Not Found page.
+  const template = fs.readFileSync(path.resolve(distPath, "index.html"), "utf-8");
+  app.use("*", (req, res) => {
+    const { status, html } = renderIndex(template, req.hostname ?? "", req.originalUrl.split("?")[0]);
+    res.status(status).set({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" }).end(html);
   });
 }

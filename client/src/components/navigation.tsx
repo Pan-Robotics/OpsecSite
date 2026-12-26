@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import AccountMenu from "@/components/account-menu";
 import { APPS_URL } from "@/lib/apps";
+import { Brand } from "@/components/logo";
 
 const SECTIONS: [string, string][] = [
   ["foundations", "Foundations"],
@@ -27,13 +28,10 @@ export default function Navigation() {
   const linkClass = "text-sm text-gray-300 transition-colors duration-200 hover:text-cyber-gold";
 
   return (
-    <nav className="fixed top-0 z-50 w-full border-b border-cyber-gold/20 bg-cyber-slate/90 backdrop-blur-md" aria-label="Primary">
+    <nav className="fixed top-0 z-50 w-full border-b border-cyber-gray bg-cyber-dark" aria-label="Primary">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-4">
-          <a href="/" className="flex items-center gap-2 font-orbitron text-xl font-bold text-cyber-gold">
-            <img src="/icon.svg" alt="" width={28} height={28} className="h-7 w-7 rounded-lg" />
-            CryptoOpsec
-          </a>
+          <Brand />
 
           <div className="hidden items-center gap-7 md:flex">
             {SECTIONS.map(([id, label]) => (

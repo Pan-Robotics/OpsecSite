@@ -6,7 +6,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import Apps from "@/pages/apps";
 import NotFound from "@/pages/not-found";
-import { Reveal } from "@/components/animation/Reveal";
 import { useAnalytics } from "@/lib/analytics";
 
 // When served from the apps.* subdomain (apps.cryptoopsec.com), the launcher IS

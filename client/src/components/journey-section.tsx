@@ -1,284 +1,138 @@
-import { AlertCircle, X, Check, Download, Lightbulb, Shield, MailWarning, MessageSquareWarning, Globe, ShieldAlert } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import exchangingimg from '../../../attached_assets/images/wmremove-transformed.png'
-import wallet from '../../../attached_assets/images/wallet.png'
-import bitcoin from '../../../attached_assets/images/bitcoin.png'
-import { Reveal } from "@/components/animation/Reveal";
+import { Download, FileText, Globe, HardDrive, Mail, MessageSquareWarning, MonitorOff, ShieldAlert, TriangleAlert, X } from "lucide-react";
+import exchangingimg from "../../../attached_assets/images/wmremove-transformed.png";
+import wallet from "../../../attached_assets/images/wallet.png";
+import bitcoin from "../../../attached_assets/images/bitcoin.png";
+
+function StepHeading({ n, children }: { n: number; children: React.ReactNode }) {
+  return (
+    <h3 className="flex items-baseline gap-3 text-2xl font-semibold text-white">
+      <span className="text-cyber-gold">{n}</span>
+      {children}
+    </h3>
+  );
+}
+
+function GuideLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      download
+      className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-lg bg-cyber-gold px-5 font-semibold text-cyber-dark transition-colors hover:bg-cyber-gold-dark"
+    >
+      <Download className="h-4 w-4" aria-hidden /> {children}
+    </a>
+  );
+}
 
 export default function JourneySection() {
   return (
-    <Reveal>
-      <section id="journey" className="py-20 bg-cyber-slate">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="font-orbitron text-3xl md:text-4xl font-bold mb-6 text-cyber-gold">Your Security Journey</h2>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Follow this step-by-step path from crypto beginner to security expert.
-            </p>
-          </div>
+    <section id="journey" className="border-t border-cyber-gray/60 py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <h2 className="section-title">Your security journey</h2>
+        <p className="mt-3 max-w-2xl text-lg text-gray-300">Four steps, from a first exchange account to keys kept offline.</p>
 
-          {/* Step 1: Exchanges */}
-          <div className="mb-16">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div>
-                <img
-                  src={exchangingimg}
-                  loading="lazy"
-                  alt="Coins leaving an exchange: custody you do not control"
-                  className="w-[80%] mx-auto"
-                />
-
+        <div className="mt-14 space-y-20">
+          {/* 1: exchanges */}
+          <div className="grid items-center gap-12 md:grid-cols-2">
+            <img src={exchangingimg} loading="lazy" alt="Coins leaving an exchange: custody you do not control" className="mx-auto w-[80%]" />
+            <div>
+              <StepHeading n={1}>Understand exchange risk</StepHeading>
+              <div className="mt-5 flex gap-3 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-200">
+                <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0 text-red-400" aria-label="Warning" role="img" />
+                <p>
+                  <strong className="text-white">Coins left on an exchange are not yours.</strong> FTX, Mt. Gox and many
+                  others failed and took customer funds with them.
+                </p>
               </div>
-              <div>
-                <div className="flex items-center mb-6">
-                  <div className="bg-red-500 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4">1</div>
-                  <h3 className="font-orbitron text-2xl font-bold text-white">Understand Exchange Risks</h3>
-                </div>
-
-                <div className="bg-red-500/10 border border-red-500/30 p-6 rounded-lg mb-6">
-                  <div className="flex items-center mb-3">
-                    <AlertCircle className="text-red-400 w-5 h-5 mr-2" />
-                    <span className="text-red-400 font-semibold">Critical Warning</span>
-                  </div>
-                  <p className="text-red-300">
-                    <strong>Still storing on exchanges? You're gambling.</strong> FTX, Mt. Gox, and countless others
-                    have shown that centralized exchanges are single points of failure.
-                  </p>
-                </div>
-
-                <ul className="space-y-3 text-gray-300">
-                  <li className="flex items-start">
-                    <X className="text-red-400 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
-                    <span>Exchange hacks cost users billions annually</span>
-                  </li>
-                  <li className="flex items-start">
-                    <X className="text-red-400 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
-                    <span>Regulatory seizures can freeze your funds</span>
-                  </li>
-                  <li className="flex items-start">
-                    <X className="text-red-400 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
-                    <span>You don't control your private keys</span>
-                  </li>
-                </ul>
-
-                <Button asChild className="mt-6 h-auto max-w-full whitespace-normal py-3 bg-cyber-gold hover:bg-cyber-gold-dark text-cyber-dark font-semibold shadow-none">
-                  <a href="/downloads/CryptoOPSEC_Crypto_Exchange_Security_Checklist.pdf" download>
-                    <Download className="w-4 h-4 mr-2" />
-                    Download Exchange Audit Checklist
-                  </a>
-                </Button>
-              </div>
-
+              <ul className="mt-5 space-y-2.5 text-gray-300">
+                {["Exchange hacks cost users billions every year", "Regulators can freeze your funds", "You do not hold the private keys"].map((t) => (
+                  <li key={t} className="flex gap-3"><X className="mt-1 h-4 w-4 shrink-0 text-red-400" aria-hidden />{t}</li>
+                ))}
+              </ul>
+              <GuideLink href="/downloads/CryptoOPSEC_Crypto_Exchange_Security_Checklist.pdf">Exchange audit checklist</GuideLink>
             </div>
           </div>
 
-          {/* Step 2: Hot Wallets */}
-          <div className="mb-16">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+          {/* 2: hot wallets */}
+          <div className="grid items-center gap-12 md:grid-cols-2">
+            <div className="order-2 md:order-1">
+              <StepHeading n={2}>Set up a hot wallet properly</StepHeading>
+              <p className="mt-5 leading-relaxed text-gray-300">
+                A hot wallet gives you your own keys while staying online. It suits daily use and DeFi, but only if it is set
+                up with care.
+              </p>
+              <dl className="mt-5 space-y-3">
+                <div><dt className="font-semibold text-white">Common wallets</dt><dd className="text-gray-300">MetaMask, Trust Wallet, Phantom</dd></div>
+                <div><dt className="font-semibold text-white">Essentials</dt><dd className="text-gray-300">Hardware 2FA, a password manager, a seed phrase backup</dd></div>
+              </dl>
+              <p className="mt-5 border-l-2 border-cyber-gold pl-4 text-gray-200">
+                Never store a seed phrase digitally. Keep a physical backup only.
+              </p>
+              <GuideLink href="/downloads/CryptoOPSEC_Hot_Wallet_Guide.pdf">Hot wallet setup guide</GuideLink>
+            </div>
+            <img src={wallet} alt="A phone with a mobile wallet app open" loading="lazy" className="order-1 w-full md:order-2" />
+          </div>
 
-              <div className="order-2 md:order-1">
-                <div className="flex items-center mb-6">
-                  <div className="bg-orange-500 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4">2</div>
-                  <h3 className="font-orbitron text-2xl font-bold text-white">Setup Hot Wallets Properly</h3>
-                </div>
+          {/* 3: cold storage */}
+          <div className="grid items-center gap-12 md:grid-cols-2">
+            <img src={bitcoin} loading="lazy" alt="Bitcoin coins kept offline" className="mx-auto w-[90%]" />
+            <div>
+              <StepHeading n={3}>Move long-term holdings to cold storage</StepHeading>
+              <p className="mt-5 leading-relaxed text-gray-300">
+                Cold storage keeps private keys fully offline. It is the safest place for anything you plan to hold.
+              </p>
+              <ul className="mt-6 grid gap-5 sm:grid-cols-3">
+                {[
+                  [HardDrive, "Hardware wallets", "Ledger, Trezor"],
+                  [FileText, "Paper wallets", "Generated offline"],
+                  [MonitorOff, "Air-gapped", "A device never online"],
+                ].map(([Icon, t, s]) => {
+                  const I = Icon as typeof HardDrive;
+                  return (
+                    <li key={t as string}>
+                      <I className="h-6 w-6 text-cyber-gold" strokeWidth={1.75} aria-hidden />
+                      <div className="mt-2 font-semibold text-white">{t as string}</div>
+                      <div className="text-sm text-gray-400">{s as string}</div>
+                    </li>
+                  );
+                })}
+              </ul>
+              <GuideLink href="/downloads/CryptoOPSEC_Cold_Wallet_Guide.pdf">Cold storage setup guide</GuideLink>
+            </div>
+          </div>
 
-                <p className="text-gray-300 mb-6 leading-relaxed">
-                  Hot wallets give you control of your keys while staying connected to the internet.
-                  Perfect for daily DeFi activities, but require careful setup.
-                </p>
-
-                <div className="space-y-4 mb-6">
-                  <div className="flex items-start">
-                    <Check className="text-green-400 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
+          {/* 4: scams */}
+          <div className="grid gap-12 md:grid-cols-2">
+            <div>
+              <StepHeading n={4}>Spot scams and social engineering</StepHeading>
+              <p className="mt-5 leading-relaxed text-gray-300">
+                Most losses start with a person being tricked, not a protocol being broken. These are the channels scams
+                arrive through.
+              </p>
+              <GuideLink href="/downloads/CryptoOPSEC_Crypto_Scam_Cheat_Sheet.pdf">Scam cheat sheet</GuideLink>
+            </div>
+            <ul className="divide-y divide-cyber-gray/70 border-y border-cyber-gray/70">
+              {[
+                [Mail, "Email phishing", "Fake exchange notices and wallet \u201csecurity alerts\u201d"],
+                [MessageSquareWarning, "Discord and Telegram", "Fake moderators offering support in DMs"],
+                [Globe, "Fake apps and sites", "Copycat sites and malicious contracts"],
+                [ShieldAlert, "Approval prompts", "Signatures that hand a drainer your tokens"],
+              ].map(([Icon, t, s]) => {
+                const I = Icon as typeof Mail;
+                return (
+                  <li key={t as string} className="flex gap-4 py-4">
+                    <I className="mt-0.5 h-5 w-5 shrink-0 text-red-400" strokeWidth={1.75} aria-hidden />
                     <div>
-                      <span className="text-white font-semibold">Recommended Wallets:</span>
-                      <span className="text-gray-300"> MetaMask, Trust Wallet, Phantom</span>
+                      <div className="font-semibold text-white">{t as string}</div>
+                      <div className="text-sm text-gray-400">{s as string}</div>
                     </div>
-                  </div>
-                  <div className="flex items-start">
-                    <Shield className="text-green-400 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
-                    <div>
-                      <span className="text-white font-semibold">Security Essentials:</span>
-                      <span className="text-gray-300"> Hardware 2FA, Password manager, Seed phrase backup</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-cyber-gold/10 border border-cyber-gold/30 p-4 rounded-lg mb-6">
-                  <div className="flex items-center">
-                    <Lightbulb className="text-cyber-gold w-5 h-5 mr-2 flex-shrink-0" />
-                    <span className="text-cyber-gold font-semibold">Pro Tip: </span>
-                    <span className="text-gray-300">Never store your seed phrase digitally. Physical backup only.</span>
-                  </div>
-                </div>
-
-                <Button asChild className="h-auto max-w-full whitespace-normal py-3 bg-cyber-gold hover:bg-cyber-gold-dark text-cyber-dark font-semibold shadow-none">
-                  <a href="/downloads/CryptoOPSEC_Hot_Wallet_Guide.pdf" download>
-                    <Download className="w-4 h-4 mr-2" />
-                    Download Hot Wallet Setup Guide
-                  </a>
-                </Button>
-              </div>
-              <div className="order-1 md:order-2">
-                <img src={wallet} alt="A phone with a mobile wallet app open" loading="lazy" className="w-full" />
-
-              </div>
-            </div>
-          </div>
-
-          {/* Step 3: Cold Storage */}
-          <div className="mb-16">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div>
-                <img
-                  src={bitcoin}
-                  loading="lazy"
-                  alt="Bitcoin coins kept offline"
-                  className="w-[90%] mx-auto"
-                />
-
-              </div>
-              <div>
-                <div className="flex items-center mb-6">
-                  <div className="bg-blue-500 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4">3</div>
-                  <h3 className="font-orbitron text-2xl font-bold text-white">Master Cold Storage</h3>
-                </div>
-
-                <p className="text-cyber-gold text-lg font-semibold mb-4">Secure your future. Cold is the new gold.</p>
-
-                <p className="text-gray-300 mb-6 leading-relaxed">
-                  Cold storage keeps your private keys completely offline, providing maximum security
-                  for long-term holdings. Essential for any serious crypto investor.
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                  <div className="bg-cyber-dark p-4 rounded-lg border border-cyber-gold/20 text-center">
-                    <svg className="w-8 h-8 mx-auto mb-2 text-cyber-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <rect x="2" y="6" width="20" height="12" rx="2" />
-                      <circle cx="12" cy="12" r="2" />
-                      <path d="M6 12h.01M18 12h.01" />
-                    </svg>
-                    <div className="text-sm font-semibold text-white">Hardware Wallets</div>
-                    <div className="text-xs text-gray-400">Ledger, Trezor</div>
-                  </div>
-                  <div className="bg-cyber-dark p-4 rounded-lg border border-cyber-gold/20 text-center">
-                    <svg className="w-8 h-8 mx-auto mb-2 text-cyber-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                      <polyline points="14,2 14,8 20,8" />
-                      <line x1="16" y1="13" x2="8" y2="13" />
-                      <line x1="16" y1="17" x2="8" y2="17" />
-                      <polyline points="10,9 9,9 8,9" />
-                    </svg>
-                    <div className="text-sm font-semibold text-white">Paper Wallets</div>
-                    <div className="text-xs text-gray-400">Offline generation</div>
-                  </div>
-                  <div className="bg-cyber-dark p-4 rounded-lg border border-cyber-gold/20 text-center">
-                    <svg className="w-8 h-8 mx-auto mb-2 text-cyber-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                      <line x1="8" y1="21" x2="16" y2="21" />
-                      <line x1="12" y1="17" x2="12" y2="21" />
-                      <path d="M7 11h10" />
-                      <path d="M10 7h4" />
-                    </svg>
-                    <div className="text-sm font-semibold text-white">Air-gapped</div>
-                    <div className="text-xs text-gray-400">Offline devices</div>
-                  </div>
-                </div>
-
-                <Button asChild className="h-auto max-w-full whitespace-normal py-3 bg-cyber-gold hover:bg-cyber-gold-dark text-cyber-dark font-semibold shadow-none">
-                  <a href="/downloads/CryptoOPSEC_Cold_Wallet_Guide.pdf" download>
-                    <Download className="w-4 h-4 mr-2" />
-                    Download Cold Storage Setup Guide
-                  </a>
-                </Button>
-              </div>
-
-            </div>
-          </div>
-
-          {/* Step 4: Scam Detection */}
-          <div className="mb-16">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-
-              <div className="order-2 md:order-1">
-                <div className="flex items-center mb-6">
-                  <div className="bg-red-500 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4">4</div>
-                  <h3 className="font-orbitron text-2xl font-bold text-white">Detect Scams and Social Engineering</h3>
-                </div>
-
-                <p className="text-red-400 text-lg font-semibold mb-4">Don't trust links. Trust yourself.</p>
-
-                <p className="text-gray-300 mb-6 leading-relaxed">
-                  Social engineering attacks target the weakest link: you. Learn to identify and
-                  avoid the most common crypto scams before they cost you everything.
-                </p>
-
-                <div className="space-y-4 mb-6">
-                  <div className="bg-red-500/10 border border-red-500/30 p-4 rounded-lg">
-                    <div className="flex items-center mb-2">
-                      <svg className="w-5 h-5 text-red-400 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                        <polyline points="22,6 12,13 2,6" />
-                      </svg>
-                      <span className="text-red-400 font-semibold">Email Phishing</span>
-                    </div>
-                    <p className="text-red-300 text-sm">Fake exchange notifications, wallet "security alerts"</p>
-                  </div>
-
-                  <div className="bg-red-500/10 border border-red-500/30 p-4 rounded-lg">
-                    <div className="flex items-center mb-2">
-                      <svg className="w-5 h-5 text-red-400 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                      </svg>
-                      <span className="text-red-400 font-semibold">Discord/Telegram Scams</span>
-                    </div>
-                    <p className="text-red-300 text-sm">Fake moderators offering "support", DM scams</p>
-                  </div>
-
-                  <div className="bg-red-500/10 border border-red-500/30 p-4 rounded-lg">
-                    <div className="flex items-center mb-2">
-                      <svg className="w-5 h-5 text-red-400 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="M2 12h20" />
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                      </svg>
-                      <span className="text-red-400 font-semibold">Fake DApps</span>
-                    </div>
-                    <p className="text-red-300 text-sm">Copycat sites, malicious smart contracts</p>
-                  </div>
-                </div>
-
-                <Button asChild className="h-auto max-w-full whitespace-normal py-3 bg-cyber-gold hover:bg-cyber-gold-dark text-cyber-dark font-semibold shadow-none">
-                  <a href="/downloads/CryptoOPSEC_Crypto_Scam_Cheat_Sheet.pdf" download>
-                    <Download className="w-4 h-4 mr-2" />
-                    Download Scam Cheat Sheet
-                  </a>
-                </Button>
-              </div>
-              <div className="order-1 md:order-2">
-                {/* Threat radar: the four channels scams arrive through, drawn in-house instead of a hotlinked stock image. */}
-                <div className="mx-auto grid w-[90%] max-w-sm grid-cols-2 gap-3" aria-hidden="true">
-                  {[
-                    [MailWarning, "Email", "fake alerts"],
-                    [MessageSquareWarning, "DMs", "fake support"],
-                    [Globe, "Sites", "copycat dapps"],
-                    [ShieldAlert, "Approvals", "drainer prompts"],
-                  ].map(([Icon, title, sub]) => {
-                    const I = Icon as typeof MailWarning;
-                    return (
-                      <div key={title as string} className="rounded-xl border border-red-500/30 bg-red-500/10 p-5 text-center">
-                        <I className="mx-auto mb-2 h-9 w-9 text-red-400" />
-                        <div className="text-sm font-semibold text-white">{title as string}</div>
-                        <div className="text-xs text-red-300">{sub as string}</div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
-      </section>
-    </Reveal>
+      </div>
+    </section>
   );
 }

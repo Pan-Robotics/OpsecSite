@@ -1,6 +1,7 @@
 import { SiGithub, SiTelegram, SiX } from "react-icons/si";
 import { APPS, APPS_URL, ACCOUNTS_URL } from "@/lib/apps";
 import { GUIDES, guideHref } from "@/lib/guides";
+import { Brand } from "@/components/logo";
 
 const SECTIONS: [string, string][] = [
   ["foundations", "Foundations"],
@@ -16,17 +17,17 @@ const DEVELOPERS: [string, string][] = [
   ["Aiman Jamil", "https://github.com/ai-28"],
 ];
 
-const colTitle = "mb-3 text-sm font-semibold uppercase tracking-wide text-cyber-steel";
+const colTitle = "mb-3 text-sm font-semibold text-white";
 const link = "text-gray-300 transition-colors duration-200 hover:text-cyber-gold";
 
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-cyber-gold/20 bg-cyber-dark py-12">
+    <footer className="border-t border-cyber-gray bg-cyber-dark py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div className="max-w-md">
-            <p className="font-orbitron text-xl font-bold text-cyber-gold">CryptoOpsec</p>
+            <Brand />
             <p className="mt-2 text-gray-400">
               Practical operational security for people who hold their own keys. Guides, checklists and
               self-custody tools, free and open.
@@ -77,9 +78,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-cyber-gray pt-6 text-center text-sm text-gray-400">
-          &copy; {year} CryptoOpsec.com. Educational content only, not financial advice. Usage is counted anonymously, without cookies; Global Privacy Control is respected.
-          <span className="text-cyber-gold"> Stay safe out there.</span>
+        <div className="mt-10 border-t border-cyber-gray pt-6 text-sm text-gray-400">
+          &copy; {year} CryptoOpsec.com. Educational content, not financial advice. Visits are counted without cookies,
+          and Global Privacy Control is respected.
         </div>
       </div>
     </footer>

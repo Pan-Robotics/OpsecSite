@@ -1,38 +1,29 @@
-import { Reveal } from './animation/Reveal';
-
 export default function IntroSection() {
   return (
-    <Reveal>
-      <section id="intro" className="py-20 bg-cyber-slate">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="font-orbitron text-3xl md:text-4xl font-bold mb-6 text-cyber-gold">
-                What is Crypto Operational Security?
-              </h2>
-              <p className="text-lg text-gray-300 mb-6 leading-relaxed">
-                <span className="text-cyber-gold font-semibold block mb-2">Crypto isn't risky. Poor OPSEC is!</span>
-                Operational Security (OPSEC) in crypto means protecting your digital assets through
-                systematic security practices, threat awareness, and proper tool usage.
-              </p>
-              <p className="text-lg text-gray-300 leading-relaxed">
-                In Web3, you are your own bank. This guide transforms you from vulnerable to secure,
-                covering everything from basic wallet setup to advanced cold storage strategies.
-              </p>
-            </div>
-            <div className="text-center">
-              <img
-                src="/img/intro-security.jpg"
-                width={1200}
-                height={800}
-                loading="lazy"
-                alt="Close-up of a circuit board lit in blue, standing in for the systems that keep keys safe"
-                className="rounded-xl shadow-2xl w-full h-auto border border-cyber-gold/20"
-              />
-            </div>
+    <section id="intro" className="py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-12 md:grid-cols-2">
+          <div>
+            <h2 className="section-title">What is crypto operational security?</h2>
+            <p className="mt-5 text-lg font-semibold text-white">Crypto isn&apos;t risky. Poor OPSEC is.</p>
+            <p className="mt-3 text-lg leading-relaxed text-gray-300">
+              Operational security (OPSEC) in crypto means protecting what you hold through steady habits, knowing the
+              threats, and using the right tools.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-gray-300">
+              In Web3 you are your own bank. These guides take you from a first wallet to cold storage, one step at a time.
+            </p>
           </div>
+          <img
+            src="/img/intro-security.jpg"
+            width={1200}
+            height={800}
+            loading="lazy"
+            alt="Close-up of a circuit board lit in blue, standing in for the systems that keep keys safe"
+            className="h-auto w-full rounded-xl border border-cyber-gray"
+          />
         </div>
-      </section>
-    </Reveal>
+      </div>
+    </section>
   );
 }
